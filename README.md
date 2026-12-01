@@ -1,91 +1,93 @@
 # 👻 Haunted Audit
 
-**Audit kesehatan website & SEO — di dalam rumah berhantu.**
+**Website health & SEO audit — inside a haunted house.**
 Kiroween 2026 · Costume Contest entry (Devpost)
 
-Tempel URL atau HTML, dan Haunted Audit akan menjelajahi "rumah" halamanmu:
-setiap masalah adalah hantu di ruangannya — judul hilang, meta description
-kosong, gambar tanpa alt, tautan buntu. Senter mengikuti kursormu, dan
-**Escape Plan** memberimu daftar perbaikan terurut prioritas.
+Paste a URL or HTML, and Haunted Audit explores the "house" of your page:
+every problem is a ghost in its room — a missing title, an empty meta
+description, images without alt text, dead-end links. The flashlight follows
+your cursor, and the **Escape Plan** gives you a priority-sorted fix list.
 
-## Coba langsung (10 detik)
+## Try it in 10 seconds
 
 1. `npm install`
 2. `npm run dev`
-3. Buka `http://localhost:5173`, klik tab **Coba demo**, lalu klik
-   **Toko Roti Sari Pagi** (sehat), **Bengkel Jaya Abadi** (lumayan), atau
-   **Situs Misterius** (penuh hantu).
+3. Open `http://localhost:5173`, click the **Try a demo** tab, then click
+   **Sunrise Bakery** (healthy), **Jaya Auto Repair** (so-so), or
+   **The Mystery Site** (full of ghosts).
 
-## Cara audit
+## How to audit
 
-Ada 3 mode, semuanya gratis, tanpa login:
+Three modes, all free, no login:
 
-| Mode | Cara |
+| Mode | How |
 |---|---|
-| **Tempel URL** | Tulis URL lengkap, mis. `https://example.com`. Kami coba ambil langsung; kalau situsnya memblokir (CORS), kami coba lewat proxy publik `api.allorigins.win` (tanpa API key). Kalau dua-duanya gagal, kami bilang jujur dan menyarankan mode Tempel HTML — audit tidak pernah diklaim berhasil kalau fetch gagal. |
-| **Tempel HTML** | Buka halaman di browser, tekan Ctrl+U, salin source-nya, tempel di sini. Audit berjalan sepenuhnya di browsermu. |
-| **Coba demo** | 3 situs contoh bawaan, satu klik langsung audit. |
+| **Paste URL** | Write the full URL, e.g. `https://example.com`. We try fetching directly; if the site blocks that (CORS), we try the public `api.allorigins.win` proxy (no API key). If both fail, we say so honestly and suggest Paste HTML mode — an audit is never claimed to have succeeded when the fetch failed. |
+| **Paste HTML** | Open the page in your browser, press Ctrl+U, copy the source, and paste it here. The audit runs entirely in your browser. |
+| **Try a demo** | Three built-in example sites — one click runs an audit. |
 
-## Yang diaudit
+## What gets audited
 
-| Ruangan | Checks |
+| Room | Checks |
 |---|---|
-| Ruang Judul | title hilang / terlalu pendek (&lt;30) / terlalu panjang (&gt;60) |
-| Ruang Meta | meta description hilang / pendek / panjang, `og:title`, `og:description`, `og:image`, favicon |
-| Ruang Konten | H1 hilang / lebih dari satu, heading melompat (H1 → H3), konten tipis (&lt;300 kata) |
-| Ruang Gambar | gambar tanpa `alt` / `alt` kosong |
-| Ruang Tautan | `href` kosong, `href="#"` |
-| Ruang Keamanan | atribut `lang` hilang, meta viewport hilang, tautan `http://`, HTML &gt;200 KB |
+| Title Room | title missing / too short (&lt;30) / too long (&gt;60) |
+| Meta Room | meta description missing / short / long, `og:title`, `og:description`, `og:image`, favicon |
+| Content Room | H1 missing / more than one, skipped heading levels (H1 → H3), thin content (&lt;300 words) |
+| Image Room | images without `alt` / with empty `alt` |
+| Link Room | empty `href`, `href="#"` |
+| Security Room | missing `lang` attribute, missing meta viewport, `http://` links, HTML &gt;200 KB |
 
-**Haunted Score (0–100):** 100 = bersih / tidak berhantu. Dikurangi 15 per
-temuan kritis, 7 per peringatan, 2 per info (floor 0).
+**Haunted Score (0–100):** 100 = clean / ghost-free. Minus 15 per
+critical finding, 7 per warning, 2 per info (floor 0).
 
-## Menjalankan & deploy
+## Run & deploy
 
 ```bash
-npm install     # install dependensi
-npm run dev     # server dev di http://localhost:5173
-npm run build   # build statis ke dist/
-npm test        # unit test audit engine (Vitest)
+npm install     # install dependencies
+npm run dev     # dev server at http://localhost:5173
+npm run build   # static build into dist/
+npm test        # audit-engine unit tests (Vitest)
 npm run typecheck
 ```
 
-`npm run build` menghasilkan situs statis di `dist/` — deploy apa adanya ke
-**GitHub Pages, Vercel, atau Cloudflare Pages**. Tidak ada backend, tidak ada
-API key, tidak ada database, tidak ada environment variable.
+`npm run build` produces a static site in `dist/` — deploy it as-is to
+**GitHub Pages, Vercel, or Cloudflare Pages**. No backend, no API key,
+no database, no environment variables.
 
-## Struktur `/.kiro`
+## `/.kiro` structure
 
-Kiroween mewajibkan `/.kiro` di root repo (dan tidak boleh masuk `.gitignore`):
+Kiroween requires `/.kiro` at the repo root (and it must not be in `.gitignore`):
 
 ```
 .kiro/
 ├── specs/haunted-audit/   # requirements.md (EARS), design.md, tasks.md
 ├── steering/              # product.md, tech.md, structure.md
-├── hooks/on-save.json     # typecheck + test saat menyimpan file src/
-├── settings/mcp.json      # MCP yang direncanakan (lihat di bawah)
-└── agents/audit-qc.md     # brief agen QC
+├── hooks/on-save.json     # typecheck + tests when saving src/ files
+├── settings/mcp.json      # planned MCP servers (see below)
+└── agents/audit-qc.md     # QC agent brief
 ```
 
-### How Kiro was used (jujur)
+### How Kiro was used (honest)
 
-Proyek ini dibangun dengan **spec-driven development dalam format Kiro**:
-spec (requirements → design → tasks) ditulis **sebelum** implementasi, dan
-implementasi mengikuti `tasks.md`. Steering docs dan hooks adalah artefak
-nyata di repo ini.
+This project was built with **spec-driven development in the Kiro format**:
+the spec (requirements → design → tasks) was written **before**
+implementation, and the implementation follows `tasks.md`. The steering docs
+and hooks are real artifacts in this repo.
 
-Yang **tidak** dipakai, supaya tidak ada klaim palsu:
+What was **not** used, so nothing is claimed falsely:
 
-- **Kiro CLI** tidak di-install penuh di VM build ini (paket ~1,8 GB, login
-  butuh Builder ID Defvy) — login dan klaim 4.000 kredit Kiro gratis adalah
-  langkah manual Defvy. Tidak ada kode di repo ini yang di-generate Kiro CLI.
-- **MCP:** Context7 direncanakan untuk dokumentasi, tapi tidak ada MCP server
-  yang terhubung selama build ini, jadi tidak ada MCP call yang terjadi.
-  `.kiro/settings/mcp.json` mencatatnya sebagai planned-not-connected.
-- Kode ditulis oleh Muse (agen yang membangun repo ini) mengikuti spec format
-  Kiro di atas. Yang didemonstrasikan adalah workflow spec-driven Kiro:
-  requirements bernomor, design-before-code, task checklist, steering, hooks.
+- **Kiro CLI** was not fully installed on this build VM (~1.8 GB package;
+  login needs Defvy's Builder ID) — login and claiming the 4,000 free Kiro
+  credits is Defvy's manual step. No code in this repo was generated by
+  Kiro CLI.
+- **MCP:** Context7 was planned for documentation, but no MCP server was
+  connected during this build, so no MCP calls happened.
+  `.kiro/settings/mcp.json` records it as planned-not-connected.
+- The code was written by Muse (the agent that built this repo) following
+  the Kiro-format spec above. What is demonstrated is the Kiro spec-driven
+  workflow itself: numbered requirements, design-before-code, task checklist,
+  steering, and hooks.
 
-## Lisensi
+## License
 
-MIT — lihat `LICENSE`.
+MIT — see `LICENSE`.
