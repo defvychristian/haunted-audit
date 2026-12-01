@@ -18,10 +18,10 @@ export async function fetchUrl(rawUrl: string): Promise<FetchOutcome> {
   try {
     url = new URL(rawUrl.trim())
   } catch {
-    return { ok: false, error: 'URL tidak valid. Tulis alamat lengkap, contoh: https://example.com' }
+    return { ok: false, error: 'Invalid URL. Write the full address, e.g. https://example.com' }
   }
   if (url.protocol !== 'http:' && url.protocol !== 'https:') {
-    return { ok: false, error: 'Hanya URL http:// atau https:// yang bisa diaudit.' }
+    return { ok: false, error: 'Only http:// or https:// URLs can be audited.' }
   }
 
   // Attempt 1: direct fetch.
@@ -49,6 +49,6 @@ export async function fetchUrl(rawUrl: string): Promise<FetchOutcome> {
   return {
     ok: false,
     error:
-      'Gagal mengambil halaman ini — situsnya memblokir permintaan dari browser (CORS) dan proxy publik juga gagal. Audit tidak dijalankan. Coba mode Tempel HTML: buka halaman itu, tekan Ctrl+U, salin source-nya, lalu tempel di sini.',
+      'Could not fetch this page — the site blocks browser requests (CORS) and the public proxy failed too. No audit was run. Try Paste HTML mode instead: open the page, press Ctrl+U, copy its source, and paste it here.',
   }
 }
