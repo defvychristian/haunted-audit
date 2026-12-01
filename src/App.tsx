@@ -218,10 +218,11 @@ export default function App() {
       <section className="hero" aria-label="About Haunted Audit">
         <div className="hero-copy">
           <span className="badge">Kiroween 2026 — Costume Contest</span>
-          <h2>Paste a URL. Find its ghosts. Escape with a plan.</h2>
+          <h2>Find out why your website gets no visitors.</h2>
           <p>
-            <strong>What it is:</strong> a website health &amp; SEO audit tool dressed
-            as a haunted house — every problem is a ghost in its room.
+            <strong>Paste a URL</strong> — Haunted Audit checks your page’s SEO
+            health in seconds, free, with no login. Every problem shows up as
+            a ghost in its room, with the fix for each one.
           </p>
           <p>
             <strong>Who it’s for:</strong> site owners, creators, and anyone wondering
